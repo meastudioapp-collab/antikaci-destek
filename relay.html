@@ -1,6 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>relay</title><p id="s">…</p>
 <script>
-fetch('iap-review.jpg?'+Date.now()).then(r=>r.arrayBuffer()).then(b=>{
-  const t=window.opener||window.parent; t.postMessage({antikaciImg:b},'https://appstoreconnect.apple.com'); document.getElementById('s').textContent='ok '+b.byteLength;
+const q=new URLSearchParams(location.search).get('f')||'iap-review.jpg';
+Promise.all(q.split(',').map(f=>fetch(f+'?'+Date.now()).then(r=>r.arrayBuffer()).then(b=>[f,b]))).then(list=>{
+  const t=window.opener||window.parent; t.postMessage({antikaciFiles:list},'https://appstoreconnect.apple.com'); document.getElementById('s').textContent='ok '+list.length;
 }).catch(e=>document.getElementById('s').textContent='err '+e);
 </script>
